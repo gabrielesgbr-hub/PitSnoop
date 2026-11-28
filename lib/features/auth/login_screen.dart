@@ -56,7 +56,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 children: [
                   Icon(Icons.car_repair, size: 88, color: tema.colorScheme.primary),
                   const SizedBox(height: 12),
-                  Text('Mecánico Ya',
+                  Text('Snoop Routes',
                       textAlign: TextAlign.center,
                       style: tema.textTheme.headlineMedium),
                   const SizedBox(height: 4),

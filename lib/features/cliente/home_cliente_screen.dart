@@ -13,7 +13,7 @@ class HomeClienteScreen extends StatelessWidget {
     final nombre = context.watch<AuthProvider>().perfil?.nombre ?? '';
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mecánico Ya')),
+      appBar: AppBar(title: const Text('Snoop Routes')),
       drawer: const MenuLateral(),
       body: Center(child: Text('Hola, $nombre')),
     );
