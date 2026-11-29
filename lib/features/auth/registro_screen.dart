@@ -19,6 +19,7 @@ class _RegistroScreenState extends State<RegistroScreen> {
   final _emailCtrl = TextEditingController();
   final _telefonoCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  final _confirmarPasswordCtrl = TextEditingController();
   final _fechaCtrl = TextEditingController();
   Rol _rol = Rol.cliente;
   DateTime? _fechaNacimiento;
@@ -29,6 +30,7 @@ class _RegistroScreenState extends State<RegistroScreen> {
     _emailCtrl.dispose();
     _telefonoCtrl.dispose();
     _passwordCtrl.dispose();
+    _confirmarPasswordCtrl.dispose();
     _fechaCtrl.dispose();
     super.dispose();
   }
@@ -69,11 +71,15 @@ class _RegistroScreenState extends State<RegistroScreen> {
     if (!ok) {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(auth.error!)));
+    } else if (auth.perfil?.rol == Rol.mecanico) {
+      Navigator.pushNamedAndRemoveUntil(
+          context, Rutas.registroMecanico, (_) => false,
+          arguments: true);
     } else if (auth.perfil != null) {
       Navigator.pushNamedAndRemoveUntil(
           context, Rutas.homePara(auth.perfil!.rol), (_) => false);
     } else {
-      // El proyecto pide confirmar el correo antes de dar sesión.
+      // Supabase pide confirmar el correo.
       await showDialog<void>(
         context: context,
         builder: (context) => AlertDialog(
@@ -185,6 +191,20 @@ class _RegistroScreenState extends State<RegistroScreen> {
                     prefixIcon: Icon(Icons.lock_outline),
                   ),
                   validator: validarPassword,
+                ),
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _confirmarPasswordCtrl,
+                  obscureText: true,
+                  decoration: const InputDecoration(
+                    labelText: 'Confirmar contraseña',
+                    prefixIcon: Icon(Icons.lock_outline),
+                  ),
+                  validator: (v) {
+                    if (v == null || v.isEmpty) return 'Vuelve a escribir tu contraseña';
+                    if (v != _passwordCtrl.text) return 'Las contraseñas no coinciden';
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 24),
                 FilledButton(

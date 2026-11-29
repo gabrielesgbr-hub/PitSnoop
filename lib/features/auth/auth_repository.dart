@@ -1,13 +1,15 @@
+import 'dart:io';
+
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../../core/supabase_client.dart';
 import 'perfil_model.dart';
 
-/// Acceso a Supabase Auth y a la tabla `perfiles`.
 class AuthRepository {
   Future<void> iniciarSesion(String email, String password) =>
       supabase.auth.signInWithPassword(email: email, password: password);
 
-  /// Crea la cuenta. El trigger `al_crear_usuario` crea el perfil con estos datos.
-  /// Regresa `true` si quedó con sesión, `false` si hay que confirmar el correo.
+  /// El trigger `al_crear_usuario` crea el perfil. false = falta confirmar el correo.
   Future<bool> registrar({
     required String email,
     required String password,
@@ -34,6 +36,26 @@ class AuthRepository {
         .from('perfiles')
         .select()
         .eq('id', supabase.auth.currentUser!.id)
+        .single();
+    return Perfil.fromJson(json);
+  }
+
+  Future<Perfil> subirAvatar(File foto) async {
+    final uid = supabase.auth.currentUser!.id;
+    final ruta = '$uid/avatar.jpg';
+    await supabase.storage.from('avatares').upload(
+          ruta,
+          foto,
+          fileOptions: const FileOptions(upsert: true, contentType: 'image/jpeg'),
+        );
+    // ?v= evita que se muestre la foto anterior en caché.
+    final url = '${supabase.storage.from('avatares').getPublicUrl(ruta)}'
+        '?v=${DateTime.now().millisecondsSinceEpoch}';
+    final json = await supabase
+        .from('perfiles')
+        .update({'avatar_url': url})
+        .eq('id', uid)
+        .select()
         .single();
     return Perfil.fromJson(json);
   }

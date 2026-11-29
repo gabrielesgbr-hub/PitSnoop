@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Logo provisional de PitSnoop: pin de ubicación con llave mecánica y una ruta de puntos. -->
+  <!-- Ruta -->
+  <circle cx="84" cy="404" r="13" fill="#569899"/>
+  <circle cx="118" cy="438" r="13" fill="#569899"/>
+  <circle cx="160" cy="460" r="13" fill="#569899"/>
+  <circle cx="206" cy="468" r="13" fill="#569899"/>
+  <!-- Pin -->
+  <path d="M256 470 C256 470 116 316 116 204 A140 140 0 0 1 396 204 C396 316 256 470 256 470 Z" fill="#82BACE"/>
+  <circle cx="256" cy="204" r="96" fill="#04666F"/>
+  <!-- Llave mecánica -->
+  <g transform="rotate(45 256 204)">
+    <rect x="243" y="176" width="26" height="100" rx="13" fill="#82BACE"/>
+    <circle cx="256" cy="156" r="36" fill="#82BACE"/>
+    <rect x="245" y="114" width="22" height="40" rx="4" fill="#04666F"/>
+  </g>
+</svg>

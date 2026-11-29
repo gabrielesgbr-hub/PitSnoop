@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Ilustración original: auto varado con triángulo de emergencia y teléfono con botón SOS. -->
+  <rect x="210" y="20" width="130" height="250" rx="20" fill="#0C0E0F" stroke="#82BACE" stroke-width="6"/>
+  <rect x="255" y="34" width="40" height="6" rx="3" fill="#82BACE"/>
+  <circle cx="275" cy="145" r="48" fill="#FFB300"/>
+  <rect x="269" y="113" width="12" height="42" rx="6" fill="#1C282C"/>
+  <circle cx="275" cy="171" r="7" fill="#1C282C"/>
+  <rect x="235" y="225" width="80" height="14" rx="7" fill="#04666F"/>
+  <path d="M70 202 L88 168 Q92 162 100 162 L140 162 Q148 162 152 168 L170 202 Z" fill="#82BACE"/>
+  <rect x="40" y="198" width="150" height="42" rx="12" fill="#82BACE"/>
+  <path d="M92 198 L103 174 L118 174 L118 198 Z" fill="#04666F"/>
+  <path d="M126 198 L126 174 L141 174 L152 198 Z" fill="#04666F"/>
+  <circle cx="80" cy="242" r="18" fill="#0C0E0F" stroke="#82BACE" stroke-width="6"/>
+  <circle cx="152" cy="242" r="18" fill="#0C0E0F" stroke="#82BACE" stroke-width="6"/>
+  <path d="M28 150 L58 98 L88 150 Z" fill="#FFB300"/>
+  <rect x="55" y="114" width="6" height="20" rx="3" fill="#1C282C"/>
+  <circle cx="58" cy="142" r="4" fill="#1C282C"/>
+</svg>

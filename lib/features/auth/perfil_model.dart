@@ -1,6 +1,5 @@
 enum Rol { cliente, mecanico }
 
-/// Fila de la tabla `perfiles`.
 class Perfil {
   final String id;
   final Rol rol;
@@ -40,5 +39,5 @@ class Perfil {
       };
 }
 
-/// Fecha en formato `AAAA-MM-DD` (tipo `date` de PostgreSQL).
+/// Formato AAAA-MM-DD (tipo `date`).
 String fechaIso(DateTime fecha) => fecha.toIso8601String().substring(0, 10);

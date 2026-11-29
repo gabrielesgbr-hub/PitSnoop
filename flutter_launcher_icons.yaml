@@ -1,0 +1,8 @@
+# Ícono de la app. Regenerar con: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icono.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "#1C282C"
+  adaptive_icon_foreground: "assets/icon/icono_foreground.png"

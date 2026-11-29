@@ -9,7 +9,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Snoop Routes',
+      title: 'PitSnoop',
       debugShowCheckedModeBanner: false,
       darkTheme: AppTheme.oscuro,
       themeMode: ThemeMode.dark,

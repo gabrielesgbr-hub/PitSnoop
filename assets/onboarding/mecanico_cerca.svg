@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Ilustración original: mapa con un mecánico (azul) en ruta hacia el auto varado (ámbar). -->
+  <rect x="40" y="30" width="320" height="240" rx="24" fill="#0C0E0F" stroke="#04666F" stroke-width="4"/>
+  <rect x="42" y="112" width="316" height="16" fill="#243238"/>
+  <rect x="42" y="192" width="316" height="16" fill="#243238"/>
+  <rect x="132" y="32" width="16" height="236" fill="#243238"/>
+  <rect x="262" y="32" width="16" height="236" fill="#243238"/>
+  <circle cx="168" cy="120" r="6" fill="#82BACE"/>
+  <circle cx="190" cy="120" r="6" fill="#82BACE"/>
+  <circle cx="212" cy="120" r="6" fill="#82BACE"/>
+  <circle cx="234" cy="120" r="6" fill="#82BACE"/>
+  <circle cx="256" cy="120" r="6" fill="#82BACE"/>
+  <path d="M140 124 C140 124 112 96 112 76 A28 28 0 0 1 168 76 C168 96 140 124 140 124 Z" fill="#82BACE"/>
+  <circle cx="140" cy="76" r="12" fill="#04666F"/>
+  <path d="M270 204 C270 204 242 176 242 156 A28 28 0 0 1 298 156 C298 176 270 204 270 204 Z" fill="#FFB300"/>
+  <circle cx="270" cy="156" r="12" fill="#1C282C"/>
+</svg>

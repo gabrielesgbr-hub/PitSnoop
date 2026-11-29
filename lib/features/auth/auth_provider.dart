@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -6,7 +8,6 @@ import '../../core/supabase_client.dart';
 import 'auth_repository.dart';
 import 'perfil_model.dart';
 
-/// Estado de la sesión y del perfil del usuario actual.
 class AuthProvider extends ChangeNotifier {
   final _repo = AuthRepository();
 
@@ -20,7 +21,7 @@ class AuthProvider extends ChangeNotifier {
   bool get haySesion => supabase.auth.currentSession != null;
   String? get email => supabase.auth.currentUser?.email;
 
-  /// Carga el perfil desde Supabase y guarda el rol localmente.
+  /// También guarda el rol en el teléfono.
   Future<void> cargarPerfil() async {
     _perfil = await _repo.obtenerPerfil();
     await Prefs.guardarRol(_perfil!.rol.name);
@@ -32,7 +33,7 @@ class AuthProvider extends ChangeNotifier {
         await cargarPerfil();
       });
 
-  /// Si el proyecto pide confirmar el correo, termina sin sesión y `perfil` queda en null.
+  /// Si Supabase pide confirmar el correo, termina sin sesión (perfil null).
   Future<bool> registrar({
     required String email,
     required String password,
@@ -53,6 +54,12 @@ class AuthProvider extends ChangeNotifier {
         if (conSesion) await cargarPerfil();
       });
 
+  Future<void> cambiarAvatar(File foto) async {
+    _perfil = await _repo.subirAvatar(foto);
+    notifyListeners();
+    if (await foto.exists()) await foto.delete();
+  }
+
   Future<void> cerrarSesion() async {
     await _repo.cerrarSesion();
     await Prefs.borrarRol();
@@ -60,7 +67,7 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Ejecuta una acción mostrando carga y convirtiendo errores a texto en español.
+  /// Muestra la carga y traduce los errores a español.
   Future<bool> _ejecutar(Future<void> Function() accion) async {
     _cargando = true;
     _error = null;

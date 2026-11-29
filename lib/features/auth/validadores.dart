@@ -1,4 +1,3 @@
-/// Validadores compartidos por los formularios de login y registro.
 String? validarEmail(String? valor) {
   final texto = valor?.trim() ?? '';
   if (texto.isEmpty) return 'Escribe tu correo';

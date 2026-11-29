@@ -1,6 +1,6 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Claves leídas de `env.json` con `--dart-define-from-file=env.json`.
+/// Claves de env.json (--dart-define-from-file).
 const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
 const supabaseAnonKey = String.fromEnvironment('SUPABASE_ANON_KEY');
 
@@ -11,9 +11,8 @@ Future<void> inicializarSupabase() async {
       'flutter run --dart-define-from-file=env.json',
     );
   }
-  // `publishableKey` acepta tanto la anon key como la nueva sb_publishable_.
+  // publishableKey también acepta la anon key.
   await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseAnonKey);
 }
 
-/// Acceso corto al cliente de Supabase.
 SupabaseClient get supabase => Supabase.instance.client;

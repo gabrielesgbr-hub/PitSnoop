@@ -1,7 +1,9 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../app/routes.dart';
+import '../../core/widgets/logo_texto.dart';
 import 'auth_provider.dart';
 import 'validadores.dart';
 
@@ -54,11 +56,11 @@ class _LoginScreenState extends State<LoginScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Icon(Icons.car_repair, size: 88, color: tema.colorScheme.primary),
+                  SvgPicture.asset('assets/logo.svg', height: 112),
                   const SizedBox(height: 12),
-                  Text('Snoop Routes',
+                  LogoTexto(
                       textAlign: TextAlign.center,
-                      style: tema.textTheme.headlineMedium),
+                      estilo: tema.textTheme.headlineMedium),
                   const SizedBox(height: 4),
                   Text('Ayuda mecánica donde te quedaste varado',
                       textAlign: TextAlign.center,

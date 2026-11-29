@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <!-- Ilustración original: servicio terminado (palomita) y calificación con estrellas. -->
+  <circle cx="200" cy="110" r="72" fill="#04666F"/>
+  <path d="M164 112 L190 138 L238 88" fill="none" stroke="#82BACE" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="130.0,202.0 137.6,221.5 158.5,222.7 142.4,236.0 147.6,256.3 130.0,245.0 112.4,256.3 117.6,236.0 101.5,222.7 122.4,221.5" fill="#FFD682"/>
+  <polygon points="200.0,202.0 207.6,221.5 228.5,222.7 212.4,236.0 217.6,256.3 200.0,245.0 182.4,256.3 187.6,236.0 171.5,222.7 192.4,221.5" fill="#FFD682"/>
+  <polygon points="270.0,202.0 277.6,221.5 298.5,222.7 282.4,236.0 287.6,256.3 270.0,245.0 252.4,256.3 257.6,236.0 241.5,222.7 262.4,221.5" fill="#FFD682"/>
+</svg>
